@@ -2,6 +2,7 @@
 #include <getopt.h>
 #include <vector>
 #include <string>
+#include <cstring>
 #include <random>
 #include <chrono>
 #include <algorithm>
@@ -79,7 +80,7 @@ int main(int argc, char **argv) {
 
     std::mt19937 mt{std::random_device{}()};
 
-    if (strcmp(argv[0], "cointoss")==0) { printToss(mt); return 0; }
+    if (std::strcmp(argv[0], "cointoss")==0) { printToss(mt); return 0; }
 
     std::vector<const char *> list;
     long long amount{1};
@@ -103,8 +104,8 @@ int main(int argc, char **argv) {
                 break;
             }
             case 'd':
-                if (strlen(optarg) == 1) { delim = optarg[0]; break; }
-                if (strcmp(optarg,"\\n")!=0) {
+                if (std::strlen(optarg) == 1) { delim = optarg[0]; break; }
+                if (std::strcmp(optarg,"\\n")!=0) {
                     std::cerr << "roll: delimiter must be a single character or '\\n'\n"; return 1;
                 }
                 delim = '\n'; break;
