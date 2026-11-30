@@ -6,7 +6,7 @@ A fast CLI dice roller and random sampler utility.
 
 `git clone https://github.com/quxio/Roll.git && cd Roll && make && sudo make install`
 
-**requirements**: \[ C++17, nil ]
+**prerequisites**: C++17, GNU Make
 
 # Usage
 
@@ -15,7 +15,7 @@ $ roll alice bob charlotte duncan -n2  # select two random items
 charlotte
 alice
 
-$ roll alice bob charlotte duncan -a  # only shuffle
+$ roll alice bob charlotte duncan -a  # shuffle only
 bob
 alice
 charlotte
@@ -26,16 +26,27 @@ $ echo $PATH | roll -n3 -d:  # set a custom delimiter
 /nix/var/nix/profiles/default/bin
 /sbin
 
-$ man bash | roll -n5  # 4908 lines in 110ms
+$ seq 1 5 | roll -a
+2
+1
+4
+5
+3
+
+$ man bash | roll -n5  # for fun, I guess
 any
 this
 the
 An
 one
 
-$ cointoss  # convenience alias for `roll -c`
-HEADS
-
-$ roll 20   # when argv is 2, roll an <arg[1]>-sided die
+$ roll 20   # when argv == 2, roll an arg[1]-sided die
 4
+
+$ cointoss  # alias for `roll -c`
+HEADS
 ```
+
+# License
+
+Licensed under the [MIT License](./LICENSE)
