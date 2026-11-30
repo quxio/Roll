@@ -63,7 +63,7 @@ static void printSampleArray(std::mt19937& mt, std::vector<const char *>& ar, co
 }
 
 static void printToss(std::mt19937& mt) {
-    std::cout << ( mt() & 1 ? "HEADS":"TAILS" );
+    std::cout << ( mt() & 1 ? "HEADS":"TAILS" ) << '\n';
 }
 
 static void printDie(std::mt19937& mt, long long sides, bool zero) {
