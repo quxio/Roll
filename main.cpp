@@ -10,7 +10,7 @@
 #include <iterator>
 #include <memory>
 
-static void version() { std::cerr << "Roll version 0.1.1\n"; }
+static void version() { std::cerr << "Roll version 1.0.0\n"; }
 static void help() {
     std::cerr << "Usage:\n"
                  "  cointoss / roll -c             |  print HEADS/TAILS\n"
